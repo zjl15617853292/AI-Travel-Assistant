@@ -1,0 +1,72 @@
+{
+  "name": "travelhelper",
+  "version": "1.0.0",
+  "description": "智能旅行规划助手 - 采用MCP和LLM技术的全栈应用",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\" \"npm run dev:mcp\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:mcp": "cd mcp-server && npm run dev",
+    "build": "npm run build:frontend && npm run build:backend && npm run build:mcp",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build:mcp": "cd mcp-server && npm run build",
+    "start": "concurrently \"npm run start:frontend\" \"npm run start:backend\" \"npm run start:mcp\"",
+    "start:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && npm start",
+    "start:mcp": "cd mcp-server && npm start",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../mcp-server && npm install",
+    "clean": "rimraf frontend/.next backend/dist mcp-server/dist",
+    "lint": "npm run lint:frontend && npm run lint:backend && npm run lint:mcp",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:mcp": "cd mcp-server && npm run lint",
+    "test": "npm run test:frontend && npm run test:backend && npm run test:mcp",
+    "test:frontend": "cd frontend && npm run test",
+    "test:backend": "cd backend && npm run test",
+    "test:mcp": "cd mcp-server && npm run test",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "db:migrate": "cd backend && npm run db:migrate",
+    "db:seed": "cd backend && npm run db:seed",
+    "postinstall": "npm run install:all"
+  },
+  "keywords": [
+    "travel",
+    "planning",
+    "ai",
+    "llm",
+    "mcp",
+    "nextjs",
+    "react",
+    "typescript",
+    "nodejs",
+    "express",
+    "postgresql"
+  ],
+  "author": "ZhanJens",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  },
+  "workspaces": [
+    "frontend",
+    "backend", 
+    "mcp-server"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/travelhelper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/travelhelper/issues"
+  },
+  "homepage": "https://github.com/yourusername/travelhelper#readme"
+}

@@ -1,0 +1,98 @@
+# 依赖项
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm
+
+# 构建输出
+.next/
+out/
+dist/
+build/
+
+# 环境变量
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+
+# 日志文件
+logs/
+*.log
+
+# 运行时数据
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# 覆盖率报告
+coverage/
+.nyc_output/
+
+# 测试
+.jest/
+
+# IDE和编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 临时文件
+tmp/
+temp/
+
+# Docker
+.docker/
+
+# 部署
+.vercel/
+.netlify/
+
+# 缓存
+.cache/
+.parcel-cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# ESLint
+.eslintcache
+
+# 用户上传文件
+uploads/
+public/uploads/
+
+# 备份文件
+*.bak
+*.backup
+
+# 证书文件
+*.pem
+*.key
+*.crt
+
+# 本地配置
+.local/
+
+# Sentry
+.sentryclirc
