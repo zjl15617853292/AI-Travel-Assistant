@@ -23,23 +23,97 @@ build/
 *.db
 *.sqlite
 *.sqlite3
+database.db
 
 # 日志文件
 logs/
 *.log
+app.log
 
-# 运行时数据
-pids/
-*.pid
-*.seed
-*.pid.lock
+# Python 相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# 覆盖率报告
-coverage/
-.nyc_output/
+# 虚拟环境
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
 
-# 测试
-.jest/
+# PyInstaller
+*.manifest
+*.spec
+
+# 单元测试 / 覆盖率报告
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# 环境变量
+.env
+.env.local
+.env.development
+.env.production
+.env.testing
+.venv
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+database.db
+
+# 日志文件
+logs/
+*.log
+app.log
+
+# FastAPI 特定
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Streamlit
+.streamlit/
 
 # IDE和编辑器
 .vscode/
@@ -47,6 +121,9 @@ coverage/
 *.swp
 *.swo
 *~
+.spyderproject
+.spyproject
+.ropeproject
 
 # 操作系统
 .DS_Store
@@ -60,27 +137,15 @@ Thumbs.db
 # 临时文件
 tmp/
 temp/
+.tmp/
 
 # Docker
 .docker/
+Dockerfile.dev
 
-# 部署
-.vercel/
-.netlify/
-
-# 缓存
-.cache/
-.parcel-cache/
-
-# TypeScript
-*.tsbuildinfo
-
-# ESLint
-.eslintcache
-
-# 用户上传文件
+# 上传文件
 uploads/
-public/uploads/
+static/uploads/
 
 # 备份文件
 *.bak
@@ -93,6 +158,32 @@ public/uploads/
 
 # 本地配置
 .local/
+
+# Redis dump
+dump.rdb
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# 机器学习模型
+*.pkl
+*.model
+models/
+
+# 数据文件
+data/
+*.csv
+*.json
+*.xml
+
+# API 密钥和敏感文件
+secrets/
+.secrets/
+
+# 缓存
+.cache/
+__pycache__/
 
 # Sentry
 .sentryclirc

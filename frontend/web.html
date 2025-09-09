@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelHelper - 智能旅行规划助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            max-width: 1200px;
+            margin: 2rem auto;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .chat-container {
+            flex: 2;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .chat-header {
+            background: #4f46e5;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            max-height: 400px;
+            min-height: 300px;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            max-width: 85%;
+        }
+
+        .user-message {
+            background: #e5e7eb;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot-message {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chat-input textarea {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .chat-input button {
+            margin-left: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .chat-input button:hover {
+            background: #4338ca;
+        }
+
+        .chat-input button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .features {
+            margin-bottom: 1.5rem;
+        }
+
+        .features h3 {
+            color: #374151;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li::before {
+            content: "✈️";
+            margin-right: 0.5rem;
+        }
+
+        .quick-actions {
+            margin-top: 1.5rem;
+        }
+
+        .conversation-management {
+            margin-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1rem;
+        }
+
+        .quick-actions h3 {
+            color: #374151;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .quick-button {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            color: #374151;
+            transition: all 0.2s;
+        }
+
+        .quick-button:hover {
+            background: #e5e7eb;
+            border-color: #9ca3af;
+        }
+
+        .status {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 1rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin: 1rem auto;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌍 TravelHelper</h1>
+        <p>智能旅行规划助手 - 让每一次旅行都充满惊喜</p>
+    </div>
+
+    <div class="container">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>💬 智能对话</h2>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <strong>TravelHelper:</strong> 你好！我是你的智能旅行规划助手。告诉我你想去哪里旅行，我可以为你制定详细的行程计划！
+                </div>
+            </div>
+            <div class="loading" id="loading">
+                🤖 正在思考中...
+            </div>
+            <div class="chat-input">
+                <textarea id="messageInput" placeholder="输入你的旅行需求..." rows="2"></textarea>
+                <button onclick="sendMessage()" id="sendButton">发送</button>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="features">
+                <h3>🚀 核心功能</h3>
+                <ul class="feature-list">
+                    <li>智能行程规划</li>
+                    <li>实时天气查询</li>
+                    <li>景点推荐</li>
+                    <li>餐厅搜索</li>
+                    <li>个性化建议</li>
+                </ul>
+            </div>
+
+            <div class="quick-actions">
+                <h3>⚡ 快速开始</h3>
+                <button class="quick-button" onclick="quickSearch('我想去北京旅游3天')">
+                    🏛️ 北京3日游
+                </button>
+                <button class="quick-button" onclick="quickSearch('上海有什么好玩的地方')">
+                    🌆 上海景点推荐
+                </button>
+                <button class="quick-button" onclick="quickSearch('查询东京的天气情况')">
+                    🌤️ 东京天气查询
+                </button>
+                <button class="quick-button" onclick="quickSearch('推荐巴黎的美食餐厅')">
+                    🍽️ 巴黎美食探索
+                </button>
+            </div>
+
+            <div class="conversation-management">
+                <h3>💬 对话管理</h3>
+                <button class="quick-button" onclick="loadConversationHistory()">
+                    📜 查看对话历史
+                </button>
+                <button class="quick-button" onclick="clearConversationHistory()">
+                    🗑️ 清除对话历史
+                </button>
+            </div>
+
+            <div id="status" class="status success">
+                🟢 服务状态：正常运行
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/v1';
+        
+        // 检查服务器状态
+        async function checkHealth() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                document.getElementById('status').innerHTML = 
+                    `🟢 服务状态：${data.status} (v${data.version})`;
+                document.getElementById('status').className = 'status success';
+            } catch (error) {
+                document.getElementById('status').innerHTML = 
+                    `🔴 服务状态：连接失败`;
+                document.getElementById('status').className = 'status error';
+            }
+        }
+
+
+
+        // 快速搜索
+        function quickSearch(query) {
+            document.getElementById('messageInput').value = query;
+            sendMessage();
+        }
+
+        // 添加消息到聊天窗口
+        function addMessage(message, type) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}-message`;
+            
+            if (type === 'user') {
+                messageDiv.innerHTML = `<strong>你:</strong> ${message}`;
+            } else {
+                messageDiv.innerHTML = `<strong>TravelHelper:</strong> ${message.replace(/\n/g, '<br>')}`;
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // 显示/隐藏加载状态
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+            document.getElementById('sendButton').disabled = show;
+        }
+
+        // 简单的目的地提取
+        function extractDestination(message) {
+            const cities = ['北京', '上海', '广州', '深圳', '杭州', '南京', '成都', '重庆', 
+                           '西安', '天津', '青岛', '大连', '厦门', '苏州', '武汉', '长沙',
+                           '东京', '京都', '大阪', '首尔', '釜山', '新加坡', '曼谷', '吉隆坡',
+                           '巴黎', '伦敦', '罗马', '巴塞罗那', '阿姆斯特丹', '柏林',
+                           '纽约', '洛杉矶', '旧金山', '拉斯维加斯', '芝加哥', '华盛顿'];
+            
+            for (const city of cities) {
+                if (message.includes(city)) {
+                    return city;
+                }
+            }
+            return null;
+        }
+
+        // 回车发送
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // 当前用户ID（在实际应用中这应该来自用户认证）
+        const currentUserId = 'web_user_' + Date.now();
+
+        // 加载对话历史
+        async function loadConversationHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/conversation-history/${currentUserId}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    displayConversationHistory(data.conversation_history);
+                } else {
+                    addMessage('暂无对话历史记录', 'bot');
+                }
+            } catch (error) {
+                addMessage('获取对话历史失败', 'bot');
+                console.error('Error loading conversation history:', error);
+            }
+        }
+
+        // 显示对话历史
+        function displayConversationHistory(history) {
+            if (!history || history.length === 0) {
+                addMessage('暂无对话历史记录', 'bot');
+                return;
+            }
+
+            addMessage(`📜 对话历史记录 (共${history.length}轮对话):`, 'bot');
+            
+            history.forEach((turn, index) => {
+                const timestamp = new Date(turn.timestamp).toLocaleString();
+                addMessage(`--- 第${turn.turn_id}轮对话 (${timestamp}) ---`, 'bot');
+                addMessage(turn.user_message, 'user');
+                addMessage(turn.bot_response, 'bot');
+                
+                if (turn.function_calls && turn.function_calls.length > 0) {
+                    addMessage(`🔧 调用功能: ${turn.function_calls.join(', ')}`, 'bot');
+                }
+            });
+        }
+
+        // 清除对话历史
+        async function clearConversationHistory() {
+            if (!confirm('确定要清除所有对话历史吗？此操作不可撤销。')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/conversation-history/${currentUserId}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    // 清除界面上的消息
+                    const messagesContainer = document.getElementById('chatMessages');
+                    messagesContainer.innerHTML = `
+                        <div class="message bot-message">
+                            <strong>TravelHelper:</strong> 对话历史已清除。你好！我是你的智能旅行规划助手。告诉我你想去哪里旅行，我可以为你制定详细的行程计划！
+                        </div>
+                    `;
+                    addMessage('✅ 对话历史已成功清除', 'bot');
+                } else {
+                    addMessage('❌ 清除对话历史失败', 'bot');
+                }
+            } catch (error) {
+                addMessage('❌ 清除对话历史时发生错误', 'bot');
+                console.error('Error clearing conversation history:', error);
+            }
+        }
+
+        // 修改sendMessage函数以使用一致的用户ID
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // 显示用户消息
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // 显示加载状态
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`${API_BASE}/plan`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: currentUserId,  // 使用一致的用户ID
+                        query: message,
+                        destination: extractDestination(message),
+                        preferences: {
+                            budget: '中等',
+                            interests: ['文化', '美食', '购物']
+                        }
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    addMessage(data.response, 'bot');
+                    
+                    // 显示建议
+                    if (data.suggestions && data.suggestions.length > 0) {
+                        const suggestionsText = '💡 额外建议：\n' + 
+                            data.suggestions.slice(0, 3).map(s => `• ${s}`).join('\n');
+                        addMessage(suggestionsText, 'bot');
+                    }
+
+                    // 显示函数调用信息
+                    if (data.function_calls > 0) {
+                        addMessage(`🔧 本次调用了 ${data.function_calls} 个外部服务获取实时信息`, 'bot');
+                    }
+                } else {
+                    addMessage('抱歉，服务暂时不可用。请稍后再试。', 'bot');
+                }
+            } catch (error) {
+                addMessage('网络连接错误，请检查网络设置。', 'bot');
+                console.error('Error:', error);
+            }
+            
+            showLoading(false);
+        }
+
+        // 页面加载时检查服务状态
+        window.addEventListener('load', checkHealth);
+    </script>
+</body>
+</html>

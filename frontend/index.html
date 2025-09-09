@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能旅行规划助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 智能旅行规划助手</h1>
+            <p>基于AI的个性化旅行规划服务</p>
+        </header>
+
+        <main>
+            <!-- 旅行计划功能 -->
+            <section class="plan-section">
+                <h2>🗺️ 创建旅行计划</h2>
+                <form id="travel-form">
+                    <div class="form-group">
+                        <label for="user-id">用户ID:</label>
+                        <input type="text" id="user-id" placeholder="请输入您的用户ID" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="destination">目的地:</label>
+                        <input type="text" id="destination" placeholder="例如：北京、上海、巴黎">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="query">旅行需求:</label>
+                        <textarea id="query" placeholder="描述您的旅行计划，比如：我想去日本旅游5天，预算1万元，喜欢美食和文化..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">🎯 生成旅行计划</button>
+                </form>
+            </section>
+
+            <!-- 快速搜索功能 -->
+            <section class="search-section">
+                <h2>🔍 快速搜索</h2>
+                <div class="quick-search">
+                    <input type="text" id="quick-location" placeholder="输入城市名称">
+                    <div class="search-buttons">
+                        <button onclick="quickSearch('weather')" class="btn-secondary">☀️ 天气</button>
+                        <button onclick="quickSearch('hotels')" class="btn-secondary">🏨 酒店</button>
+                        <button onclick="quickSearch('attractions')" class="btn-secondary">🎭 景点</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 结果显示区域 -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <h2>📋 规划结果</h2>
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI正在为您规划旅行...</p>
+                </div>
+                <div id="results-content"></div>
+            </section>
+        </main>
+
+        <!-- 功能介绍 -->
+        <aside class="features">
+            <h3>✨ 功能特色</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>🤖 AI智能规划</h4>
+                    <p>基于GPT-4的智能旅行规划，个性化推荐</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🌦️ 实时信息</h4>
+                    <p>实时天气、酒店、航班、景点信息集成</p>
+                </div>
+                <div class="feature-item">
+                    <h4>💭 上下文记忆</h4>
+                    <p>记住您的偏好，提供连续的个性化服务</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎯 精准建议</h4>
+                    <p>根据预算、时间、偏好提供精准的旅行建议</p>
+                </div>
+            </div>
+        </aside>
+
+        <footer>
+            <p>&copy; 2024 智能旅行规划助手 - 让旅行更智能更简单</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

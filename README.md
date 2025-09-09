@@ -1,133 +1,244 @@
-# 🌍 TravelHelper - 智能旅行规划助手
+# 智能旅行规划助手 (TravelHelper)
 
-采用元上下文处理（Meta-context Processing, MCP）结合大语言模型(LLM)和函数调用的智能旅行规划应用。
+基于元上下文处理（Meta-context Processing, MCP）结合大语言模型(LLM)和函数调用的智能旅行规划Web应用。
 
-## 📋 功能特性
+## 🌟 项目特色
 
-- 🎯 **智能旅行规划**: 基于LLM的个性化行程推荐
-- ✈️ **机票预订**: 集成多家航空公司API，比价购票
-- 🏨 **酒店预订**: 智能酒店推荐和预订服务
-- 📅 **日程管理**: 自动生成详细旅行日程
-- 📱 **响应式设计**: 完美适配手机端和PC端
-- 🔄 **实时更新**: 航班、酒店信息实时同步
+- **🤖 AI智能规划**: 基于GPT-4的个性化旅行规划
+- **🔄 元上下文处理**: 智能记忆用户偏好和历史
+- **🌦️ 实时数据集成**: 天气、地图、航班、酒店信息
+- **⚡ 函数调用**: LLM主动获取实时外部数据
+- **📱 现代化界面**: 响应式Web应用
+
+## � 项目结构
+
+```
+TravelHelper/
+├── app/                    # 核心应用代码
+├── frontend/              # Web前端界面  
+├── docs/                  # 项目文档
+├── tests/                 # 测试文件
+├── scripts/              # 工具脚本
+├── main.py               # 应用入口
+└── README.md             # 项目说明
+```
+
+详细结构请查看：[项目结构文档](docs/PROJECT_STRUCTURE.md)
+
+## �🚀 快速开始
+
+### 1. 环境要求
+- Python 3.9+
+- 虚拟环境 (已配置)
+- API密钥 (已安全配置)
+
+### 2. 启动应用
+```bash
+# 使用智能启动脚本
+python start.py
+
+# 或直接启动
+python main.py
+```
+
+### 3. 访问应用
+- **主页**: http://localhost:8000
+- **API文档**: http://localhost:8000/docs  
+- **健康检查**: http://localhost:8000/health
+
+## 🔧 配置说明
+
+### 必需配置
+在 `.env` 文件中配置OpenAI API密钥：
+```env
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+### 可选配置 (增强功能)
+```env
+WEATHER_API_KEY=your_openweathermap_api_key_here
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
+```
+
+## 📋 主要功能
+
+### 🎯 智能旅行规划
+- 基于自然语言的旅行需求理解
+- 个性化行程推荐
+- 预算估算和建议
+- 实时信息集成
+
+### 🔍 快速搜索
+- **天气查询**: 实时天气信息
+- **酒店搜索**: 酒店推荐和价格
+- **景点推荐**: 热门景点和活动
+
+### 👤 个性化服务
+- 用户偏好记忆
+- 旅行历史管理
+- 连续对话上下文
 
 ## 🏗️ 技术架构
 
-### 前端技术栈
-- **框架**: Next.js 14 (React 18)
-- **样式**: Tailwind CSS + Shadcn/ui
-- **状态管理**: Zustand
-- **PWA**: 支持离线使用和App安装
-- **响应式**: Mobile-first设计
-
-### 后端技术栈
-- **API服务**: Node.js + Express
-- **MCP服务器**: TypeScript实现
-- **数据库**: PostgreSQL + Redis
-- **认证**: JWT + OAuth 2.0
-- **文件存储**: AWS S3 或本地存储
-
-### MCP (Meta-Context Processing) 架构
+### 核心模块
 ```
-用户输入 → LLM处理 → MCP服务器 → 工具调用 → 外部API → 结果聚合 → 用户界面
+app/
+├── api/                 # API路由层
+├── core/               # 核心配置和数据库
+├── models/             # 数据模型
+├── services/           # 业务逻辑层
+│   ├── mcp/           # 元上下文处理
+│   ├── llm/           # LLM集成服务
+│   └── external/      # 外部API服务
+└── frontend/          # 前端界面
 ```
 
-### 集成服务
-- **航班API**: Amadeus, Skyscanner API
-- **酒店API**: Booking.com, Hotels.com API  
-- **地图服务**: Google Maps API
-- **天气API**: OpenWeatherMap
-- **汇率API**: ExchangeRate-API
-- **LLM服务**: OpenAI GPT-4 或 Claude
+### 技术栈
+- **后端**: Python 3.10, FastAPI, SQLAlchemy
+- **AI/LLM**: OpenAI GPT-4, LangChain
+- **数据库**: SQLite (可扩展PostgreSQL)
+- **前端**: HTML5, CSS3, JavaScript
+- **部署**: Docker, Uvicorn
 
-## 🚀 开发路线图
+## 📖 API 文档
 
-### Phase 1: 基础架构搭建 (2-3周)
-1. **项目初始化**
-   - Next.js应用搭建
-   - 基础UI组件库配置
-   - 数据库设计和搭建
-   - MCP服务器框架
+### 主要端点
+- `POST /api/v1/plan` - 创建智能旅行计划
+- `POST /api/v1/quick-search` - 快速信息搜索
+- `GET/POST /api/v1/preferences` - 用户偏好管理
+- `GET /api/v1/plans/{user_id}` - 获取用户计划
 
-2. **核心功能开发**
-   - 用户认证系统
-   - 基础聊天界面
-   - LLM集成和函数调用
+详细API文档请访问: http://localhost:8000/docs
 
-### Phase 2: 核心功能实现 (4-6周)
-1. **旅行规划功能**
-   - 目的地推荐算法
-   - 行程生成和优化
-   - 预算计算和管理
+## 🎮 使用示例
 
-2. **预订系统集成**
-   - 航班搜索和预订
-   - 酒店搜索和预订
-   - 支付系统集成
+### 创建旅行计划
+```javascript
+// 请求示例
+POST /api/v1/plan
+{
+  "user_id": "user123",
+  "query": "我想去日本旅游5天，预算1万元，喜欢美食和文化",
+  "destination": "日本"
+}
+```
 
-### Phase 3: 优化和部署 (2-3周)
-1. **性能优化**
-   - 缓存策略实现
-   - API响应优化
-   - 前端性能调优
+### 快速天气查询
+```javascript
+// 天气查询
+POST /api/v1/quick-search
+{
+  "query": "北京天气",
+  "location": "北京",
+  "search_type": "weather"
+}
+```
 
-2. **部署和监控**
-   - Docker容器化
-   - CI/CD流水线
-   - 监控和日志系统
+## 🔄 开发状态
 
-## 📦 所需准备
+✅ **已完成**
+- 完整的后端API服务
+- 智能LLM集成和函数调用
+- 元上下文处理系统
+- 响应式前端界面
+- 数据库模型和管理
+- 外部API集成框架
 
-### 开发环境
-- Node.js 18+
-- PostgreSQL 14+
-- Redis 6+
-- Git
-- VS Code + 相关插件
+⏳ **开发中**
+- 真实航班/酒店API集成
+- 用户认证系统
+- 支付处理
+- 移动端优化
 
-### API密钥和服务
-- OpenAI API Key
-- Google Maps API Key
-- 航班/酒店API访问权限
-- 支付网关账户 (Stripe/PayPal)
+🎯 **规划中**  
+- 多语言支持
+- 社交功能
+- 高级数据分析
+- AI聊天机器人
 
-### 部署环境
-- 云服务器 (AWS/Azure/阿里云)
-- 域名和SSL证书
-- CDN服务 (可选)
+详细进度请查看: [PROJECT_STATUS.md](./PROJECT_STATUS.md)
 
-## 💡 开始开发
+## 🛠️ 开发指南
 
-1. **克隆并安装依赖**
+### 项目结构
+- `main.py` - 应用入口
+- `start.py` - 智能启动脚本
+- `config.py` - 全局配置
+- `requirements.txt` - Python依赖
+
+### 开发命令
 ```bash
-git clone <repository-url>
-cd TravelHelper
-npm install
+# 检查环境和启动
+python start.py
+
+# 直接启动开发服务器
+python main.py
+
+# 安装新依赖
+pip install package_name
+pip freeze > requirements.txt
 ```
 
-2. **环境配置**
+### 测试
 ```bash
-cp .env.example .env.local
-# 填写必要的API密钥和数据库配置
+# 运行测试
+pytest
+
+# 代码格式化
+black .
+
+# 代码检查
+flake8
 ```
 
-3. **启动开发服务器**
+## 🚀 部署
+
+### Docker部署
 ```bash
-npm run dev
+# 构建镜像
+docker build -t travel-helper .
+
+# 运行容器
+docker run -p 8000:8000 travel-helper
 ```
 
-## 📖 文档结构
+### 云端部署
+支持部署到:
+- AWS (EC2, Lambda)
+- Azure (App Service)
+- Google Cloud Platform
+- Heroku
 
-- `/docs` - 详细开发文档
-- `/frontend` - Next.js前端应用
-- `/backend` - Node.js后端服务
-- `/mcp-server` - MCP服务器实现
-- `/database` - 数据库迁移和种子数据
-- `/docker` - Docker配置文件
+## 🤝 贡献
+
+欢迎提交Issue和Pull Request来改进项目！
+
+### 贡献指南
+1. Fork项目
+2. 创建特性分支
+3. 提交更改
+4. 推送到分支
+5. 创建Pull Request
+
+## 📄 许可证
+
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+
+## 📞 支持
+
+- 📧 Email: z15617853292@163.com
+- 📱 GitHub Issues: [提交问题](https://github.com/zjl15617853292/AI-Travel-Assistant/issues)
+- 📖 文档: [项目文档](./docs/)
+
+## 🎉 致谢
+
+感谢以下技术和服务的支持：
+- OpenAI GPT-4
+- FastAPI框架
+- LangChain
+- OpenWeatherMap API
+- Google Maps API
 
 ---
 
-**开发者**: [您的姓名]  
-**版本**: 1.0.0  
-**许可证**: MIT
-
+**🌟 让AI让旅行规划更智能、更简单！**

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelHelper 测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            white-space: pre-wrap;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 TravelHelper API 测试</h1>
+        
+        <div class="test-section">
+            <h3>1. 健康检查</h3>
+            <button onclick="testHealth()">测试健康检查</button>
+            <div id="healthResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. 基本API测试</h3>
+            <button onclick="testRoot()">测试根路径</button>
+            <div id="rootResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. 旅行规划测试</h3>
+            <button onclick="testTravel()">测试旅行规划</button>
+            <div id="travelResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. 服务器信息</h3>
+            <div id="serverInfo" class="result">
+                服务器地址: http://localhost:8000<br>
+                API文档: http://localhost:8000/docs<br>
+                当前时间: <span id="currentTime"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 显示当前时间
+        document.getElementById('currentTime').textContent = new Date().toLocaleString();
+
+        async function testHealth() {
+            const result = document.getElementById('healthResult');
+            try {
+                result.textContent = '正在测试...';
+                const response = await fetch('/health');
+                const data = await response.json();
+                result.textContent = `✅ 成功!\n${JSON.stringify(data, null, 2)}`;
+                result.className = 'result success';
+            } catch (error) {
+                result.textContent = `❌ 失败: ${error.message}`;
+                result.className = 'result error';
+            }
+        }
+
+        async function testRoot() {
+            const result = document.getElementById('rootResult');
+            try {
+                result.textContent = '正在测试...';
+                const response = await fetch('/');
+                const data = await response.json();
+                result.textContent = `✅ 成功!\n${JSON.stringify(data, null, 2)}`;
+                result.className = 'result success';
+            } catch (error) {
+                result.textContent = `❌ 失败: ${error.message}`;
+                result.className = 'result error';
+            }
+        }
+
+        async function testTravel() {
+            const result = document.getElementById('travelResult');
+            try {
+                result.textContent = '正在测试...';
+                const response = await fetch('/api/v1/plan', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: 'test_user',
+                        query: '我想去北京旅游',
+                        destination: '北京'
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    result.textContent = `✅ 成功!\n回答: ${data.response.substring(0, 200)}...`;
+                    result.className = 'result success';
+                } else {
+                    result.textContent = `❌ HTTP ${response.status}: ${await response.text()}`;
+                    result.className = 'result error';
+                }
+            } catch (error) {
+                result.textContent = `❌ 失败: ${error.message}`;
+                result.className = 'result error';
+            }
+        }
+
+        // 自动运行健康检查
+        window.addEventListener('load', testHealth);
+    </script>
+</body>
+</html>
