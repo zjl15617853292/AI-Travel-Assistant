@@ -35,6 +35,10 @@ TravelHelper/
 │   ├── reencode_keys.py     # 密钥重编码工具
 │   └── verify_security.py   # 安全验证脚本
 │
+├── 📁 images/               # 项目截图和图片资源
+│   ├── MainUI.png           # 主界面截图
+│   └── Swagger.png          # API文档截图
+│
 ├── 📁 venv/                 # Python虚拟环境
 ├── 📁 __pycache__/          # Python缓存文件
 ├── 📁 .git/                 # Git版本控制
